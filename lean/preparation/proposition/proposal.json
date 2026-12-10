@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the ring \\(\\mathbb{Q}[[x]]\\) of formal power series, define",
+      "id": "rational-formal-series",
+      "lean_fragment": "let H : PowerSeries ℚ := PowerSeries.mk fun m =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k+1}\\frac{x^{n+k}}{n},",
+      "id": "binomial-weight-and-summation",
+      "lean_fragment": "∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (n + 1),\n        if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (n + k + 1) / (n : ℚ)\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each degree \\(m\\), only the finitely many pairs with \\(n+k=m\\) contribute to the coefficient of \\(H\\). Since \\(H(0)=0\\), the formal exponential is defined.",
+      "id": "formal-local-finiteness",
+      "lean_fragment": "if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (n + k + 1) / (n : ℚ)\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad A(x)=\\exp(H(x))=\\sum_{m=0}^{\\infty}a_m x^m .",
+      "id": "formal-exponential",
+      "lean_fragment": "let A : PowerSeries ℚ := PowerSeries.subst H (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The \\(a_m\\) are ordinary coefficients, including \\(a_0\\).",
+      "id": "ordinary-coefficients-and-degree-zero",
+      "lean_fragment": "∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m A = (z : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is \\(a_m\\in\\mathbb{Z}\\) for every integer \\(m\\ge 0\\)?",
+      "id": "all-degree-integrality",
+      "lean_fragment": "∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m A = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71639093ec331f644401779ee7ee4730b0ab6d5f",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the complete generating function by finite diagonals and the ordinary all-degree integrality assertion by integer witnesses in the rationals.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A181084 in 2010. TrureTuring records the matching full formal proof at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Hanna asks whether this specific rational formal exponential has ordinary integer coefficients in every degree. Its binomial weight varies with both indices.",
+      "statement": "In the ring \\(\\mathbb{Q}[[x]]\\) of formal power series, define\n\\[\nH(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k+1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(H(x))=\\sum_{m=0}^{\\infty}a_m x^m .\n\\]\nIs \\(a_m\\in\\mathbb{Z}\\) for every integer \\(m\\ge 0\\)?",
+      "title": "Hanna’s OEIS A181084 integrality conjecture"
+    },
+    "zh": {
+      "contribution": "目标按次数用有限对角和表达完整生成函数，并以有理数中的整数见证表示全部次数的普通系数整性。",
+      "credit": "Paul D. Hanna 于 2010 年在 OEIS A181084 提出猜想。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 登记了对应的完整形式化证明。",
+      "motivation": "Hanna 的猜想询问这个有理系数形式指数在每个次数的普通系数是否均为整数。生成函数中的二项式系数幂随两个下标变化。",
+      "statement": "在形式幂级数环 \\(\\mathbb{Q}[[x]]\\) 中，定义\n\\[\nH(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k+1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(H(x))=\\sum_{m=0}^{\\infty}a_m x^m .\n\\]\n是否对每个非负整数 \\(m\\) 都有 \\(a_m\\in\\mathbb{Z}\\)？",
+      "title": "Hanna 的 OEIS A181084 整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110128-2EFC-HannaA181084Integrality",
+  "review_scope": {
+    "boundary_cases": "The outer index starts at one, the inner endpoints are both present, and degree zero is included with H(0)=0 and a_0=1.",
+    "correspondence": {
+      "conclusion": "All ordinary coefficients of the exponential are integers, expressed as a rational cast equality with an integer witness for each natural degree.",
+      "correspondence": "Each monomial contributes exactly on its Lean coefficient diagonal, and the substituted rational formal exponential yields the source sequence.",
+      "definitions": "The source x^k x^n product gives degree n+k. The target uses Nat.choose, a rational cast, the exponent n+k+1 and division by the rational cast of n.",
+      "hypotheses": "The source supplies n≥1 and 0≤k≤n. These imply local finiteness in each degree and the zero constant term needed for formal composition.",
+      "reviewer": "site-review-5_JUDwrqiCfalQpKKLzWoT9Ds9Wd77RsUDTbNWJLTYo",
+      "scope": "The source contains one conjecture for A181084. Its two cross-referenced variant conjectures use different exponents and have separate source coordinates.",
+      "source_statement": "OEIS A181084 revision 9, NAME and sole COMMENTS line, fixes the exponential and conjectures that its entire coefficient sequence is integral."
+    },
+    "dependencies": "The target requires Mathlib formal exponential, substitution and ordinary coefficients. The TrureTuring module is used by the solution citation.",
+    "domains": "The formal series and divisions are rational, the indices and binomial coefficient are natural, and the integrality witnesses are integers.",
+    "nonvacuity": "Each degree has a well-defined rational coefficient because the diagonal is finite and the formal inner series has constant coefficient zero.",
+    "preparer": "site-publication-71639093ec331f644401779ee7ee4730b0ab6d5f",
+    "reviewer": "site-review-5_JUDwrqiCfalQpKKLzWoT9Ds9Wd77RsUDTbNWJLTYo",
+    "source_sha256": "55e0b38d41854ac58b98d598c8bd1bd84d05c60c6d0185755c20968bfdf96960",
+    "target_digest": "f09f1a4220da44471ecc95766a649ddad930a3b096d27a60f6c229660bdfc008"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A181084, NAME (%N), the sole line in COMMENTS (%C), OFFSET (%O 0,3), and AUTHOR (%A, Paul D. Hanna, Oct 28, 2010). Archived revision #9, Sep 22, 2025.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the integrality conjecture in OEIS A181084. The TrureTuring team proved the conjecture for every degree in D5.S1.Recurrence.Algebraic.HannaA181084Integrality.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "71639093ec331f644401779ee7ee4730b0ab6d5f",
+    "sha256": "55e0b38d41854ac58b98d598c8bd1bd84d05c60c6d0185755c20968bfdf96960"
+  },
+  "source_digest": "55e0b38d41854ac58b98d598c8bd1bd84d05c60c6d0185755c20968bfdf96960",
+  "sources": {
+    "README.md": {
+      "sha256": "55e0b38d41854ac58b98d598c8bd1bd84d05c60c6d0185755c20968bfdf96960"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Exp\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen Finset\n\nnoncomputable def wishpool_target_prop : Prop :=\n  let H : PowerSeries ℚ := PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (n + 1),\n        if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (n + k + 1) / (n : ℚ)\n        else 0\n  let A : PowerSeries ℚ := PowerSeries.subst H (PowerSeries.exp ℚ)\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m A = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "f09f1a4220da44471ecc95766a649ddad930a3b096d27a60f6c229660bdfc008"
+  },
+  "target_id": "proposition"
+}
