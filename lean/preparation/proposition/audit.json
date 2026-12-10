@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series has an ordinary coefficient at degree zero as well as at every positive degree.",
+      "clause": "rational-formal-series",
+      "conclusion": "The binder constructs the inner series H in exactly the coefficient ring used by the displayed formula.",
+      "definitions": "The source generating function is read in the ring of ordinary formal power series over the rationals, represented by PowerSeries ℚ.",
+      "dependencies": "The Lean fragment uses Mathlib’s power-series type and coefficient constructor.",
+      "hypotheses": "The coefficient ring admits the rational divisions required by the defining series and its exponential.",
+      "nonvacuity": "PowerSeries.mk constructs an actual series from the specified degreewise coefficients.",
+      "quantifiers": "PowerSeries.mk assigns a rational coefficient to every natural degree m.",
+      "scope_and_credit": "This is the base ring for the generating function named by Hanna in A181084, interpreted formally.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inner endpoints are retained. The zero outer index is sent to zero by the guard, and a positive n greater than m cannot contribute.",
+      "clause": "binomial-weight-and-summation",
+      "conclusion": "The summand agrees with the coefficient of x to the power n+k in the product x^k times x^n in the OEIS NAME.",
+      "definitions": "Nat.choose supplies the binomial coefficient. Its rational cast is raised to n+k+1 and divided by the rational cast of n.",
+      "dependencies": "The range bounds follow from nonnegative natural indices, and the casts implement arithmetic in the source ring.",
+      "hypotheses": "The summand contributes only when n is positive and n+k equals m, which enforces the monomial degree and keeps n nonzero.",
+      "nonvacuity": "For m=1 the pair n=1 and k=0 contributes the coefficient one.",
+      "quantifiers": "In each natural degree m, the outer range contains every positive n with n+k=m, and the inner range includes each k from zero through n.",
+      "scope_and_credit": "The exponent n+k+1 selects A181084. The referenced A181080 and A181082 use n−k+1 and n+k, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 every candidate is excluded by the joint conditions n>0 and n+k=0.",
+      "clause": "formal-local-finiteness",
+      "conclusion": "The range and equality guard implement the complete degreewise sum and give the zero constant term needed for substitution.",
+      "definitions": "H(0) denotes the constant coefficient of the formal series, obtained by setting m to zero in PowerSeries.mk.",
+      "dependencies": "The equality guard reads the total degree of the source monomial and supplies the zero-constant condition for formal exponentiation.",
+      "hypotheses": "The summation bounds imply local finiteness and H(0)=0 directly, so these are properties of the defined H.",
+      "nonvacuity": "Every coefficient is given by an explicit finite sum. The zero constant term follows for this constructed series.",
+      "quantifiers": "The finite diagonal is taken separately for each natural degree m. On that diagonal n is at most m and k is at most n.",
+      "scope_and_credit": "The finite range is a coefficientwise reformulation of Hanna’s unbounded outer sum, with m arbitrary throughout.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Composition with zero-constant H gives A(0)=exp(0)=1, in agreement with the first OEIS example coefficient.",
+      "clause": "formal-exponential",
+      "conclusion": "A is the composition exp(H(x)), and its coefficient in degree m is the displayed ordinary a_m.",
+      "definitions": "PowerSeries.subst takes H as the inner series and the rational exponential as the outer series.",
+      "dependencies": "The composition uses the two imported Mathlib modules PowerSeries.Exp and PowerSeries.Substitution.",
+      "hypotheses": "The source’s positive outer index ensures H has constant term zero, which gives a well-defined formal composition.",
+      "nonvacuity": "H is explicitly constructed and fulfills the zero-constant condition, so the exponential produces a definite series.",
+      "quantifiers": "The resulting formal series A defines coefficients at all natural powers, as displayed in the frozen manuscript.",
+      "scope_and_credit": "The exponential is the generating function in Hanna’s OEIS NAME. Its definition fixes the series tested by the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness for m=0 is one because A has constant coefficient one, matching the first displayed entry.",
+      "clause": "ordinary-coefficients-and-degree-zero",
+      "conclusion": "The target requires the unscaled coefficients themselves to be represented by integer witnesses.",
+      "definitions": "PowerSeries.coeff m A is the ordinary coefficient of x^m in A. The equality is interpreted in the rationals.",
+      "dependencies": "The standard coefficient projection and the integer-to-rational cast carry the required meaning.",
+      "hypotheses": "The OFFSET field starts at index zero. The manuscript explicitly includes a_0 in the ordinary coefficients.",
+      "nonvacuity": "The first coefficient exists in the constructed A and yields a degree-zero instance of the quantified requirement.",
+      "quantifiers": "Natural m ranges over zero and every positive degree, and the integer witness may depend on m.",
+      "scope_and_credit": "OEIS NAME and OFFSET identify Hanna’s ordinary sequence from index zero, and EXAMPLE confirms the constant coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A failure in any included degree would refute the universal claim. The degree-zero instance is explicitly included.",
+      "clause": "all-degree-integrality",
+      "conclusion": "This is the positive all-degree integrality proposition expressed by the sole OEIS conjecture.",
+      "definitions": "Membership of a rational coefficient in the integers means that it equals the rational image of some z in ℤ.",
+      "dependencies": "The target depends on the fixed definitions of H and A and the rational coefficient equality. The upstream theorem is a separate proof citation.",
+      "hypotheses": "A is exactly the formal exponential defined in the preceding clauses. The source imposes only the specified generating function and index scope.",
+      "nonvacuity": "The quantifier ranges over every degree of the explicit series A, with no antecedent on m beyond its natural-number type.",
+      "quantifiers": "For each nonnegative integer m the target asserts the existence of an integer z with the indicated coefficient equality.",
+      "scope_and_credit": "The conjecture is Paul D. Hanna’s A181084 COMMENTS line. The fixed TrureTuring result receives credit for the formal proof of this exact proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2797a4cb9e1405a6739313e28277de0a987b031b81061e6e288769e89a741b3c",
+  "repository": "lean4human/L4H-20261210-110128-2EFC-HannaA181084Integrality",
+  "reviewer_operation": "site-review-5_JUDwrqiCfalQpKKLzWoT9Ds9Wd77RsUDTbNWJLTYo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A181084 NAME and sole COMMENTS line supply the displayed formal exponential and its one integrality conjecture. OFFSET fixes the first degree at zero, EXAMPLE confirms ordinary coefficient indexing, and AUTHOR credits Paul D. Hanna. The audited manuscript clauses cover the coefficient ring, both index ranges, the exponent and denominator, the full formal composition, local finiteness and the quantified integer witnesses. The source’s CROSSREFS distinguishes two independent variant entries and identifies a logarithmic companion. The full archived A181084 entry contains one conjecture.",
+  "source_digest": "55e0b38d41854ac58b98d598c8bd1bd84d05c60c6d0185755c20968bfdf96960",
+  "target_id": "proposition"
+}
