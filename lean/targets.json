@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110128-2EFC-HannaA181084Integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the ring \\(\\mathbb{Q}[[x]]\\) of formal power series, define\n\\[\nH(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k+1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(H(x))=\\sum_{m=0}^{\\infty}a_m x^m .\n\\]\nIs \\(a_m\\in\\mathbb{Z}\\) for every integer \\(m\\ge 0\\)?",
+          "title": "Hanna’s OEIS A181084 integrality conjecture",
+          "value": "The conjecture asks whether the formal exponential of a rational series built from the binomial powers \\(\\binom{n}{k}^{n+k+1}\\) belongs to \\(\\mathbb{Z}[[x]]\\)."
+        },
+        "zh": {
+          "statement": "在形式幂级数环 \\(\\mathbb{Q}[[x]]\\) 中，定义\n\\[\nH(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k+1}\\frac{x^{n+k}}{n},\n\\qquad A(x)=\\exp(H(x))=\\sum_{m=0}^{\\infty}a_m x^m .\n\\]\n是否对每个非负整数 \\(m\\) 都有 \\(a_m\\in\\mathbb{Z}\\)？",
+          "title": "Hanna 的 OEIS A181084 整系数猜想",
+          "value": "该猜想研究由二项式系数幂 \\(\\binom{n}{k}^{n+k+1}\\) 构成的有理系数形式幂级数，其形式指数是否属于 \\(\\mathbb{Z}[[x]]\\)。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A181084, NAME (%N), the sole line in COMMENTS (%C), OFFSET (%O 0,3), and AUTHOR (%A, Paul D. Hanna, Oct 28, 2010). Archived revision #9, Sep 22, 2025.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the integrality conjecture in OEIS A181084. The TrureTuring team proved the conjecture for every degree in D5.S1.Recurrence.Algebraic.HannaA181084Integrality.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "71639093ec331f644401779ee7ee4730b0ab6d5f",
+        "sha256": "55e0b38d41854ac58b98d598c8bd1bd84d05c60c6d0185755c20968bfdf96960"
+      },
+      "state": "preparing",
+      "target_digest": "f09f1a4220da44471ecc95766a649ddad930a3b096d27a60f6c229660bdfc008"
+    }
+  }
 }
